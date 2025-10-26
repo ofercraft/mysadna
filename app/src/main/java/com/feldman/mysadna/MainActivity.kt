@@ -169,11 +169,7 @@ fun MySadnaApp() {
             Box(Modifier.padding(innerPadding)) {
                 AppNavHost(
                     navController = navController,
-                    modifier = Modifier
-                        .padding(4.dp)
-                        .windowInsetsPadding(
-                            WindowInsets.systemBars.only(WindowInsetsSides.Top)
-                        )
+                    modifier = Modifier.padding(horizontal = 16.dp)
                         .then(
                             if (isLandscape)
                                 Modifier.padding(start = 92.dp)
@@ -195,7 +191,7 @@ fun HomeScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp),
+            .padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("Welcome to MySadna", style = MaterialTheme.typography.headlineSmall)
@@ -225,7 +221,6 @@ fun GuidesScreen(onGuideClick: (Int) -> Unit, backdrop: Backdrop, isGlass: Boole
         SegmentedOption(
             value = it.id,
             text = it.title,
-            desc = "",
             iconRes = R.drawable.ic_docs
         )
     }
@@ -279,12 +274,12 @@ fun GuideScreen(guideId: Int) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(20.dp),
+                    .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
-                    Text(g.title, style = MaterialTheme.typography.headlineSmall)
-                    Text(g.summary, style = MaterialTheme.typography.bodyLarge)
+//                    Text(g.title, style = MaterialTheme.typography.headlineSmall)
+//                    Text(g.summary, style = MaterialTheme.typography.bodyLarge)
                     HorizontalDivider()
                 }
 
